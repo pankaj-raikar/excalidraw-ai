@@ -1,22 +1,22 @@
-'use client';
+"use client";
 
-import Modal from './ui/Modal';
-import Button from './ui/Button';
+import Modal from "./ui/Modal";
+import Button from "./ui/Button";
 
 export default function ConfirmDialog({
   isOpen,
   onClose,
   onConfirm,
-  title = '确认操作',
+  title = "Confirm Action",
   message,
-  confirmText = '确认',
-  cancelText = '取消',
-  type = 'warning'
+  confirmText = "Confirm",
+  cancelText = "Cancel",
+  type = "warning",
 }) {
   const typeStyles = {
-    warning: { message: 'text-yellow-700', variant: 'primary' },
-    danger: { message: 'text-red-700', variant: 'danger' },
-    info: { message: 'text-blue-700', variant: 'primary' }
+    warning: { message: "text-yellow-700", variant: "primary" },
+    danger: { message: "text-red-700", variant: "danger" },
+    info: { message: "text-blue-700", variant: "primary" },
   };
 
   const styles = typeStyles[type] || typeStyles.warning;

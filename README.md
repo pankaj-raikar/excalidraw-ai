@@ -1,185 +1,192 @@
 # Smart Excalidraw
-> **用自然语言，绘制专业图表**
 
-## 在线网站
-**（推荐！）🚀全面升级，更强大好用的绘图工具 https://smart-draw.aizhi.site/**
+> **Draw Professional Charts with Natural Language**
 
+## 🌐 Online Website
 
+Visit our online website to use directly: https://smart-excalidraw.aizhi.site/
 
-🚀🚀🚀 限时福利
+## 📸 Preview
 
-添加底部作者微信进群可领取免费claude-4.5-sonnet key
-
-## English Version
-Read the English version: [README_EN.md](README_EN.md)
-
-## 效果预览
-操作界面
-<img width="2330" height="1255" alt="PixPin_2025-10-31_17-14-27" src="https://github.com/user-attachments/assets/5319ad5c-c507-42e0-b67a-e9dfb2d7ecfa" />
-技术架构图
+Operation Interface
+<img width="2330" height="1255" alt="Smart Excalidraw Preview" src="https://github.com/user-attachments/assets/5319ad5c-c507-42e0-b67a-e9dfb2d7ecfa" />
+Technical Architecture Diagram
 <img width="1920" height="1134" alt="Untitled-2025-11-03-1105" src="https://github.com/user-attachments/assets/d2e01c4e-d300-4c20-bd98-d056e4f02102" />
-信息图
+Infographic
 <img width="2183" height="828" alt="Untitled-2025-11-03-1054" src="https://github.com/user-attachments/assets/0e46e8da-fe64-40a9-911b-f6c0e5589bae" />
 
+## ✨ Core Features
 
+### 🎯 AI-Powered, Outstanding Results
 
-## ✨ 核心特性
+Powered by advanced large language models to understand your requirements and generate professional-grade charts with clear structure and logical layout.
 
-### 🎯 AI 驱动，效果出众
-通过先进的大语言模型理解你的需求，生成结构清晰、布局合理的专业级图表。
+### 🔗 Innovative Connection Algorithm
 
-### 🔗 独创连接算法
-采用独创的智能箭头优化算法，自动计算最佳连接点，确保图表井然有序、逻辑清晰，告别混乱的线条交叉。
+Featuring a proprietary intelligent arrow optimization algorithm that automatically calculates optimal connection points, ensuring charts are well-organized and logically clear, eliminating messy line crossings.
 
-### 📊 丰富图表类型
-支持 20+ 种图表类型，包括流程图、架构图、时序图、ER 图、思维导图等。也可以让AI根据你的描述自动选择最合适的图表类型。
+### 📊 Rich Chart Types
 
-### 🎨 完美 Excalidraw 集成
-生成的图表完全基于 Excalidraw 格式，可以在画布上自由编辑、调整样式、添加细节，实现 AI 生成与手动精修的完美结合。
+Supports 20+ chart types, including flowcharts, architecture diagrams, sequence diagrams, ER diagrams, mind maps, and more. AI can also automatically select the most suitable chart type based on your description.
 
-### ⚡ 开箱即用
-只需配置一个 AI API 密钥即可开始使用，无需复杂的环境搭建。所有配置保存在本地浏览器，隐私安全有保障。
+### 🎨 Perfect Excalidraw Integration
 
+Generated charts are fully based on Excalidraw format, allowing free editing, style adjustments, and detail additions on the canvas—achieving the perfect combination of AI generation and manual refinement.
 
+### ⚡ Ready to Use
 
-## 🚀 快速开始
+Simply configure an AI API key to get started, no complex environment setup required. All configurations are stored locally in your browser for privacy and security.
 
-### 方式一：使用访问密码
+### 🌍 Multi-Language Support
 
-如果服务器管理员已配置访问密码，你可以直接使用服务器端的 LLM 配置，无需自己提供 API Key：
+Now supports both Chinese and English interfaces, making it accessible to a global audience.
 
-1. 点击右上角的 **"访问密码"** 按钮
-2. 输入管理员提供的访问密码
-3. 点击 **"验证密码"** 测试连接
-4. 勾选 **"启用访问密码"** 并保存
+## 🚀 Quick Start
 
-启用后，应用将优先使用服务器端配置，你无需配置自己的 API Key 即可开始创作！
+### Option 1: Use Access Password
 
-### 方式二：配置自己的 AI
+If the server administrator has configured an access password, you can directly use the server-side LLM configuration without providing your own API Key:
 
-1. 点击右上角的 **"配置 LLM"** 按钮
-2. 选择提供商类型（OpenAI 或 Anthropic）
-3. 填入你的 API Key
-4. 选择模型（**推荐使用 claude-sonnet-4.5**，效果最佳）
-5. 保存配置
+1. Click the **"Access Password"** button in the top right corner
+2. Enter the access password provided by the administrator
+3. Click **"Validate Password"** to test the connection
+4. Check **"Enable Access Password"** and save
 
-就这么简单！现在你可以开始创作了。
+Once enabled, the application will prioritize the server-side configuration, and you can start creating without configuring your own API Key!
 
-### 第二步：创建图表
+### Option 2: Configure Your Own AI
 
-在输入框中用自然语言描述你的需求，例如：
-- "画一个用户登录的流程图"
-- "创建一个微服务架构图，包含网关、认证服务和业务服务"
-- "设计一个电商系统的数据库 ER 图"
+1. Click the **"Configure LLM"** button in the top right corner
+2. Select provider type (OpenAI or Anthropic)
+3. Enter your API Key
+4. Select model (**Highly recommend claude-sonnet-4.5** for best results)
+5. Save configuration
 
-AI 会自动生成图表，你可以在画布上直接编辑和调整。
+That's it! You're ready to start creating.
 
-## 💻 本地部署
+### Step 2: Create Charts
 
-如果你想在本地运行项目：
+Describe your needs in natural language in the input box, for example:
+
+- "Draw a user login flowchart"
+- "Create a microservices architecture diagram including gateway, authentication service, and business services"
+- "Design a database ER diagram for an e-commerce system"
+
+AI will automatically generate the chart, which you can directly edit and adjust on the canvas.
+
+## 💻 Local Deployment
+
+If you want to run the project locally:
 
 ```bash
-# 克隆项目
-git clone <your-repo-url>
+# Clone the project
+git clone https://github.com/liujuntao123/smart-excalidraw-next.git
 cd smart-excalidraw-next
 
-# 安装依赖
+# Install dependencies
 pnpm install
 
-# 启动开发服务器
+# Start development server
 pnpm dev
 ```
 
-访问 http://localhost:3000 即可使用。
+Visit http://localhost:3000 to start using.
 
-### 配置服务器端 LLM（可选）
+### Configure Server-Side LLM (Optional)
 
-如果你想为用户提供统一的 LLM 配置，避免他们自己申请 API Key，可以配置服务器端访问密码功能：
+If you want to provide a unified LLM configuration for users and avoid requiring them to obtain their own API Keys, you can configure the server-side access password feature:
 
-1. 复制环境变量示例文件：
+1. Copy the environment variables example file:
+
 ```bash
-cp .env.example 
+cp .env.example .env
 ```
 
-2. 在 `.env` 中配置以下变量：
+2. Configure the following variables in `.env`:
+
 ```bash
-# 访问密码（用户需要输入此密码才能使用服务器端 LLM）
+# Access password (users need to enter this password to use server-side LLM)
 ACCESS_PASSWORD=your-secure-password
 
-# LLM 提供商类型（openai 或 anthropic）
+# LLM provider type (openai or anthropic)
 SERVER_LLM_TYPE=anthropic
 
-# API 基础 URL
+# API base URL
 SERVER_LLM_BASE_URL=https://api.anthropic.com/v1
 
-# API 密钥
+# API key
 SERVER_LLM_API_KEY=sk-ant-your-key-here
 
-# 模型名称
+# Model name
 SERVER_LLM_MODEL=claude-sonnet-4-5-20250929
 ```
 
-3. 重启开发服务器，用户即可通过访问密码使用服务器端配置的 LLM。
+3. Restart the development server, and users can use the server-configured LLM through the access password.
 
-**优势：**
-- 用户无需自己申请和配置 API Key
-- 统一管理 API 使用和成本
-- 适合团队或组织内部使用
-- 提供免费体验给用户
+**Benefits:**
 
-## ❓ 常见问题
+- Users don't need to apply for and configure their own API Keys
+- Centralized management of API usage and costs
+- Suitable for team or organizational internal use
+- Provide free trial experience to users
 
-**Q: 推荐使用哪个 AI 模型？**
-A: 强烈推荐使用 **claude-sonnet-4.5**，它在理解需求和生成图表方面表现最佳。
+## 🔧 Configuration
 
-**Q: 数据安全吗？**
-A: 所有配置信息仅保存在你的浏览器本地，不会上传到任何服务器。
+### Supported LLM Providers
 
-**Q: 支持哪些图表类型？**
-A: 支持流程图、架构图、时序图、ER 图、思维导图、网络拓扑图等 20+ 种类型，AI 会自动选择最合适的类型。
+- **OpenAI**: GPT-4, GPT-3.5 and other compatible models
+- **Anthropic**: Claude-3.5-Sonnet, Claude-3-Opus and other compatible models
 
-**Q: 生成的图表可以修改吗？**
-A: 当然可以！生成后可以在 Excalidraw 画布上自由编辑，包括调整位置、修改样式、添加元素等。
+### API Configuration
 
-**Q: 什么是访问密码功能？**
-A: 访问密码功能允许服务器管理员配置统一的 LLM，用户只需输入密码即可使用，无需自己申请 API Key。启用访问密码后，将优先使用服务器端配置，忽略本地配置。
+1. Get API keys from your chosen provider
+2. Configure base URL (use default or custom endpoint)
+3. Select appropriate model
+4. All configurations are stored locally and securely
 
-**Q: 访问密码和本地配置的优先级是什么？**
-A: 如果启用了访问密码，系统将优先使用服务器端的 LLM 配置。只有在未启用访问密码时，才会使用本地配置的 API Key。
+## ❓ Frequently Asked Questions
 
-## 🛠️ 技术栈
+**Q: Which AI model is recommended?**
+A: **claude-sonnet-4.5** is highly recommended for best performance in understanding requirements and generating charts.
 
-Next.js 16 · React 19 · Excalidraw · Tailwind CSS 4 · Monaco Editor
+**Q: Is data secure?**
+A: All configuration information is stored only in your local browser and never uploaded to any servers.
 
-## 📄 许可证
+**Q: What chart types are supported?**
+A: Supports 20+ types including flowcharts, architecture diagrams, sequence diagrams, ER diagrams, mind maps, network topology diagrams, etc. AI will automatically select the most suitable type.
+
+**Q: Can generated charts be modified?**
+A: Absolutely! After generation, you can freely edit on the Excalidraw canvas, including adjusting positions, modifying styles, adding elements, and more.
+
+**Q: What is the access password feature?**
+A: The access password feature allows server administrators to configure a unified LLM. Users only need to enter the password to use it, without needing to apply for their own API Key. When access password is enabled, the server-side configuration takes priority over local configuration.
+
+**Q: What is the priority between access password and local configuration?**
+A: If access password is enabled, the system will prioritize the server-side LLM configuration. Local configured API Keys will only be used when access password is not enabled.
+
+**Q: Does it support multiple languages?**
+A: Yes! The interface now supports both Chinese and English, with automatic language detection based on browser settings.
+
+## 🛠️ Tech Stack
+
+Next.js 16 · React 19 · Excalidraw · Tailwind CSS 4 · Monaco Editor · next-intl
+
+## 🌐 Internationalization
+
+This project supports multiple languages:
+
+- 🇨🇳 Chinese (Simplified) - Default
+- 🇺🇸 English
+
+Language is automatically detected based on your browser settings, or you can access different language versions:
+
+- Chinese: `http://localhost:3000/zh`
+- English: `http://localhost:3000/en`
+
+## 📄 License
 
 MIT License
 
-## 联系作者
-微信号： liujuntaoljt
-
-<img width="200"  alt="微信图片_20251103110224_44_85" src="https://github.com/user-attachments/assets/6d8c4da2-af27-4213-b929-0d47fa51e9b5" />
-
-## 💖 赞助
-
-感谢以下赞助者对本项目的支持：
-
-<!-- 赞助者名单 -->
-- API中转站：[AI 网关｜插件世界](https://ai-router.plugins-world.cn)
-
-如果这个项目对你有帮助，欢迎通过以下方式支持：
-- ⭐ 给项目点个 Star
-- 💬 分享给更多需要的人
-- 💰 成为赞助者（联系作者微信）
-
-## 友情链接
-
-- https://github.com/ZhangQL2824/auto-drawio.git
-
 ---
 
-## Star History
-
-[![Star History Chart](https://api.star-history.com/svg?repos=liujuntao123/smart-excalidraw-next&type=date&legend=top-left)](https://www.star-history.com/#liujuntao123/smart-excalidraw-next&type=date&legend=top-left)
-
-**用自然语言，绘制专业图表** - 让可视化创作回归简单
+**Draw Professional Charts with Natural Language** - Making visual creation simple again

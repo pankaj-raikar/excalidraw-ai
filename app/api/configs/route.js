@@ -1,5 +1,5 @@
-import { NextResponse } from 'next/server';
-import { testConnection } from '@/lib/llm-client';
+import { NextResponse } from "next/server";
+import { testConnection } from "@/lib/llm-client";
 
 /**
  * GET /api/configs/test-connection
@@ -11,7 +11,7 @@ export async function POST(request) {
 
     if (!config) {
       return NextResponse.json(
-        { error: 'Missing required parameter: config' },
+        { error: "Missing required parameter: config" },
         { status: 400 }
       );
     }
@@ -20,11 +20,11 @@ export async function POST(request) {
 
     return NextResponse.json(result);
   } catch (error) {
-    console.error('Error testing connection:', error);
+    console.error("Error testing connection:", error);
     return NextResponse.json(
       {
         success: false,
-        message: error.message || '连接测试失败'
+        message: error.message || "Connection test failed",
       },
       { status: 500 }
     );

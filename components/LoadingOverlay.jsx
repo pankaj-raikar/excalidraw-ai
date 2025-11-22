@@ -1,19 +1,17 @@
-'use client';
+"use client";
 
 export default function LoadingOverlay({
   isVisible,
-  message = "处理中...",
+  message = "Processing...",
   transparent = false,
-  className = ""
+  className = "",
 }) {
   if (!isVisible) return null;
 
   return (
     <div
       className={`absolute inset-0 z-50 flex items-center justify-center ${
-        transparent
-          ? 'bg-black/10 '
-          : 'bg-white/90 '
+        transparent ? "bg-black/10 " : "bg-white/90 "
       } ${className}`}
     >
       <div className="flex flex-col items-center space-y-3">
@@ -26,9 +24,18 @@ export default function LoadingOverlay({
         <div className="flex items-center space-x-2">
           <span className="text-sm text-gray-700 font-medium">{message}</span>
           <div className="flex space-x-1">
-            <div className="w-1.5 h-1.5 bg-gray-700 rounded-full animate-bounce" style={{ animationDelay: '0ms' }}></div>
-            <div className="w-1.5 h-1.5 bg-gray-700 rounded-full animate-bounce" style={{ animationDelay: '150ms' }}></div>
-            <div className="w-1.5 h-1.5 bg-gray-700 rounded-full animate-bounce" style={{ animationDelay: '300ms' }}></div>
+            <div
+              className="w-1.5 h-1.5 bg-gray-700 rounded-full animate-bounce"
+              style={{ animationDelay: "0ms" }}
+            ></div>
+            <div
+              className="w-1.5 h-1.5 bg-gray-700 rounded-full animate-bounce"
+              style={{ animationDelay: "150ms" }}
+            ></div>
+            <div
+              className="w-1.5 h-1.5 bg-gray-700 rounded-full animate-bounce"
+              style={{ animationDelay: "300ms" }}
+            ></div>
           </div>
         </div>
       </div>

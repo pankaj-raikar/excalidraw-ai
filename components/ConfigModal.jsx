@@ -1,33 +1,39 @@
-'use client';
+"use client";
 
-import { useState, useEffect } from 'react';
-import { configManager } from '../lib/config-manager.js';
+import { useState, useEffect } from "react";
+import { configManager } from "../lib/config-manager.js";
 
-export default function ConfigModal({ isOpen, onClose, onSave, initialConfig, showManager = false }) {
+export default function ConfigModal({
+  isOpen,
+  onClose,
+  onSave,
+  initialConfig,
+  showManager = false,
+}) {
   const [config, setConfig] = useState({
-    name: '',
-    type: 'openai',
-    baseUrl: '',
-    apiKey: '',
-    model: '',
+    name: "",
+    type: "openai",
+    baseUrl: "",
+    apiKey: "",
+    model: "",
   });
   const [models, setModels] = useState([]);
   const [loading, setLoading] = useState(false);
-  const [error, setError] = useState('');
+  const [error, setError] = useState("");
   const [useCustomModel, setUseCustomModel] = useState(false);
 
-  // 仅在初始配置变更时同步到本地表单状态，避免在模型加载失败时还原用户输入
+  // Only sync to local form state when initial configuration changes, avoid restoring user input when model loading fails
   useEffect(() => {
     if (initialConfig) {
       setConfig(initialConfig);
     }
   }, [initialConfig]);
 
-  // 根据当前表单中的模型与可用模型列表，决定是否使用自定义输入
+  // Determine whether to use custom input based on the model in the current form and the list of available models
   useEffect(() => {
     if (config.model) {
       if (models.length > 0) {
-        const exists = models.some(m => m.id === config.model);
+        const exists = models.some((m) => m.id === config.model);
         setUseCustomModel(!exists);
       } else {
         setUseCustomModel(true);
@@ -37,12 +43,12 @@ export default function ConfigModal({ isOpen, onClose, onSave, initialConfig, sh
 
   const handleLoadModels = async () => {
     if (!config.type || !config.baseUrl || !config.apiKey) {
-      setError('请先填写提供商类型、基础 URL 和 API 密钥');
+      setError("Please fill in provider type, base URL and API key first");
       return;
     }
 
     setLoading(true);
-    setError('');
+    setError("");
 
     try {
       const params = new URLSearchParams({
@@ -55,18 +61,18 @@ export default function ConfigModal({ isOpen, onClose, onSave, initialConfig, sh
       const data = await response.json();
 
       if (!response.ok) {
-        throw new Error(data.error || '加载模型失败');
+        throw new Error(data.error || "Failed to load models");
       }
 
       setModels(data.models);
       if (data.models.length > 0) {
-        // 如果当前模型不在新加载的列表中，切换到列表选择模式
-        if (config.model && !data.models.some(m => m.id === config.model)) {
+        // If the current model is not in the newly loaded list, switch to list selection mode
+        if (config.model && !data.models.some((m) => m.id === config.model)) {
           setUseCustomModel(false);
-          setConfig(prev => ({ ...prev, model: data.models[0].id }));
+          setConfig((prev) => ({ ...prev, model: data.models[0].id }));
         } else if (!config.model && !useCustomModel) {
-          // 如果没有选择模型且不是手动输入模式，自动选择第一个
-          setConfig(prev => ({ ...prev, model: data.models[0].id }));
+          // If no model is selected and not in manual input mode, automatically select the first
+          setConfig((prev) => ({ ...prev, model: data.models[0].id }));
         }
       }
     } catch (err) {
@@ -79,7 +85,7 @@ export default function ConfigModal({ isOpen, onClose, onSave, initialConfig, sh
 
   const handleSave = () => {
     if (!config.type || !config.baseUrl || !config.apiKey || !config.model) {
-      setError('请填写所有必填字段');
+      setError("Please fill in all required fields");
       return;
     }
 
@@ -92,22 +98,31 @@ export default function ConfigModal({ isOpen, onClose, onSave, initialConfig, sh
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center">
       {/* Backdrop */}
-      <div
-        className="absolute inset-0 bg-black/50"
-        onClick={onClose}
-      />
+      <div className="absolute inset-0 bg-black/50" onClick={onClose} />
 
       {/* Modal */}
       <div className="relative bg-white rounded border border-gray-300 w-full max-w-md mx-4 max-h-[90vh] overflow-y-auto">
         {/* Header */}
         <div className="flex items-center justify-between px-6 py-4 border-b border-gray-200">
-          <h2 className="text-lg font-semibold text-gray-900">LLM 配置</h2>
+          <h2 className="text-lg font-semibold text-gray-900">
+            LLM Configuration
+          </h2>
           <button
             onClick={onClose}
             className="text-gray-400 hover:text-gray-600 transition-colors duration-200"
           >
-            <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
+            <svg
+              className="w-6 h-6"
+              fill="none"
+              stroke="currentColor"
+              viewBox="0 0 24 24"
+            >
+              <path
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                strokeWidth={2}
+                d="M6 18L18 6M6 6l12 12"
+              />
             </svg>
           </button>
         </div>
@@ -121,19 +136,22 @@ export default function ConfigModal({ isOpen, onClose, onSave, initialConfig, sh
           )}
 
           <div className="px-4 py-3 bg-blue-50 border border-blue-200 rounded">
-            <p className="text-sm text-blue-800">提示：如果启用了访问密码，将优先使用服务器端配置</p>
+            <p className="text-sm text-blue-800">
+              Tip: If access password is enabled, server-side configuration will
+              be used first
+            </p>
           </div>
 
           {/* Provider Name */}
           <div>
             <label className="block text-sm font-medium text-gray-700 mb-1">
-              提供商名称
+              Provider Name
             </label>
             <input
               type="text"
               value={config.name}
               onChange={(e) => setConfig({ ...config, name: e.target.value })}
-              placeholder="例如：我的 OpenAI"
+              placeholder="e.g.: My OpenAI"
               className="w-full px-3 py-2 border border-gray-300 rounded focus:outline-none focus:ring-2 focus:ring-gray-900"
             />
           </div>
@@ -141,11 +159,13 @@ export default function ConfigModal({ isOpen, onClose, onSave, initialConfig, sh
           {/* Provider Type */}
           <div>
             <label className="block text-sm font-medium text-gray-700 mb-1">
-              提供商类型 <span className="text-red-500">*</span>
+              Provider Type <span className="text-red-500">*</span>
             </label>
             <select
               value={config.type}
-              onChange={(e) => setConfig({ ...config, type: e.target.value, model: '' })}
+              onChange={(e) =>
+                setConfig({ ...config, type: e.target.value, model: "" })
+              }
               className="w-full px-3 py-2 border border-gray-300 rounded focus:outline-none focus:ring-2 focus:ring-gray-900"
             >
               <option value="openai">OpenAI</option>
@@ -156,13 +176,19 @@ export default function ConfigModal({ isOpen, onClose, onSave, initialConfig, sh
           {/* Base URL */}
           <div>
             <label className="block text-sm font-medium text-gray-700 mb-1">
-              基础 URL <span className="text-red-500">*</span>
+              Base URL <span className="text-red-500">*</span>
             </label>
             <input
               type="text"
               value={config.baseUrl}
-              onChange={(e) => setConfig({ ...config, baseUrl: e.target.value })}
-              placeholder={config.type === 'openai' ? 'https://api.openai.com/v1' : 'https://api.anthropic.com/v1'}
+              onChange={(e) =>
+                setConfig({ ...config, baseUrl: e.target.value })
+              }
+              placeholder={
+                config.type === "openai"
+                  ? "https://api.openai.com/v1"
+                  : "https://api.anthropic.com/v1"
+              }
               className="w-full px-3 py-2 border border-gray-300 rounded focus:outline-none focus:ring-2 focus:ring-gray-900"
             />
           </div>
@@ -170,7 +196,7 @@ export default function ConfigModal({ isOpen, onClose, onSave, initialConfig, sh
           {/* API Key */}
           <div>
             <label className="block text-sm font-medium text-gray-700 mb-1">
-              API 密钥 <span className="text-red-500">*</span>
+              API Key <span className="text-red-500">*</span>
             </label>
             <input
               type="password"
@@ -188,16 +214,18 @@ export default function ConfigModal({ isOpen, onClose, onSave, initialConfig, sh
               disabled={loading}
               className="w-full px-4 py-2 bg-white border border-gray-300 text-gray-700 rounded hover:bg-gray-50 disabled:bg-gray-50 disabled:text-gray-400 transition-colors duration-200 font-medium"
             >
-              {loading ? '加载模型中...' : '加载可用模型'}
+              {loading ? "Loading models..." : "Load Available Models"}
             </button>
           </div>
 
           {/* Model Selection */}
           <div>
             <label className="block text-sm font-medium text-gray-700 mb-1">
-              模型 <span className="text-red-500">*</span>
+              Model <span className="text-red-500">*</span>
             </label>
-            <p className="text-xs text-gray-500 mb-2">推荐 claude-sonnet-4.5</p>
+            <p className="text-xs text-gray-500 mb-2">
+              Recommended: claude-sonnet-4.5
+            </p>
 
             {/* Toggle between selection and custom input */}
             {models.length > 0 && (
@@ -214,7 +242,9 @@ export default function ConfigModal({ isOpen, onClose, onSave, initialConfig, sh
                     }}
                     className="mr-2"
                   />
-                  <span className="text-sm text-gray-700">从列表选择</span>
+                  <span className="text-sm text-gray-700">
+                    Select from list
+                  </span>
                 </label>
                 <label className="flex items-center cursor-pointer">
                   <input
@@ -222,11 +252,11 @@ export default function ConfigModal({ isOpen, onClose, onSave, initialConfig, sh
                     checked={useCustomModel}
                     onChange={() => {
                       setUseCustomModel(true);
-                      setConfig({ ...config, model: '' });
+                      setConfig({ ...config, model: "" });
                     }}
                     className="mr-2"
                   />
-                  <span className="text-sm text-gray-700">手动输入</span>
+                  <span className="text-sm text-gray-700">Manual input</span>
                 </label>
               </div>
             )}
@@ -235,7 +265,9 @@ export default function ConfigModal({ isOpen, onClose, onSave, initialConfig, sh
             {models.length > 0 && !useCustomModel && (
               <select
                 value={config.model}
-                onChange={(e) => setConfig({ ...config, model: e.target.value })}
+                onChange={(e) =>
+                  setConfig({ ...config, model: e.target.value })
+                }
                 className="w-full px-3 py-2 border border-gray-300 rounded focus:outline-none focus:ring-2 focus:ring-gray-900"
               >
                 {models.map((model) => (
@@ -251,8 +283,10 @@ export default function ConfigModal({ isOpen, onClose, onSave, initialConfig, sh
               <input
                 type="text"
                 value={config.model}
-                onChange={(e) => setConfig({ ...config, model: e.target.value })}
-                placeholder="例如：gpt-4、claude-3-opus-20240229"
+                onChange={(e) =>
+                  setConfig({ ...config, model: e.target.value })
+                }
+                placeholder="e.g.: gpt-4, claude-3-opus-20240229"
                 className="w-full px-3 py-2 border border-gray-300 rounded focus:outline-none focus:ring-2 focus:ring-gray-900"
               />
             )}
@@ -265,17 +299,16 @@ export default function ConfigModal({ isOpen, onClose, onSave, initialConfig, sh
             onClick={onClose}
             className="px-4 py-2 text-gray-700 bg-white border border-gray-300 rounded hover:bg-gray-50 transition-colors duration-200"
           >
-            取消
+            Cancel
           </button>
           <button
             onClick={handleSave}
             className="px-4 py-2 text-white bg-gray-900 rounded hover:bg-gray-800 transition-colors duration-200"
           >
-            保存配置
+            Save Configuration
           </button>
         </div>
       </div>
     </div>
   );
 }
-
